@@ -207,8 +207,7 @@ export class MsgHandler {
       options.agent = (parsedUrl: any) =>
         parsedUrl.protocol === 'https:' ? happyEyeballsHttpsAgent : happyEyeballsHttpAgent;
       if (config.mod_token) {
-        if (!options.headers) options.headers = {};
-        options.headers.Authorization = `Bearer ${config.mod_token}`;
+        options.headers = { ...options.headers, Authorization: `Bearer ${config.mod_token}` };
       }
       res = await fetch(url, options);
       if (!res.ok) {
