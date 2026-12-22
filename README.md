@@ -28,7 +28,7 @@ These override `config.json`; the container image is configured with them.
 
 | Variable | Overrides |
 | --- | --- |
-| `CR_ZULIP_EMAIL`, `CR_ZULIP_API_KEY`, `CR_ZULIP_SITE` | `zuliprc` (used when all three are set) |
+| `CR_ZULIP_EMAIL`, `CR_ZULIP_API_KEY`, `CR_ZULIP_SITE` | `zuliprc` (only overridden when all three are set) |
 | `CR_ZULIP_STREAM` | `zulip.stream` |
 | `CR_LICHESS_TOKEN` | `mod_token` |
 | `CR_PYTHON_BIN` | `python_bin` |
