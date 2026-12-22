@@ -15,7 +15,7 @@ WORKDIR /build
 RUN curl -fsSL https://github.com/official-stockfish/Stockfish/archive/refs/tags/${STOCKFISH_VERSION}.tar.gz | tar xz --strip-components=1
 RUN make -C src build ARCH=${STOCKFISH_ARCH} -j"$(nproc)" && make -C src install PREFIX=/usr/local
 
-FROM python:3.9-slim-trixie
+FROM python:3.13-slim-trixie
 RUN apt-get update && apt-get install -y --no-install-recommends libatomic1 && rm -rf /var/lib/apt/lists/*
 COPY requirements.txt /tmp/requirements.txt
 RUN python -m venv /opt/venv && /opt/venv/bin/pip install --no-cache-dir -r /tmp/requirements.txt

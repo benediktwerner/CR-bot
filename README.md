@@ -1,7 +1,7 @@
 ## Requirements
 
 - Node (v14+ should work)
-- Python 3.6 to 3.9
+- Python 3.13
 
 ## Setup
 
