@@ -130,7 +130,7 @@ export const parseCmd = (msg: Msg): Command => {
   } else {
     const gameIds = args.map((id) =>
       id
-        .replace(/(?:https?:\/\/)?lichess\.org\//, '')
+        .replace(/(?:https?:\/\/)?lichess\.org\/(?:game\/)?/, '')
         .replace('/black', '')
         .trim()
         .substring(0, 8)
