@@ -1,7 +1,7 @@
 ## Requirements
 
 - Node (v14+ should work)
-- Python 3.6+
+- Python 3.13
 
 ## Setup
 
@@ -20,3 +20,21 @@
 - `npm run build` to build prod dist
 - `npm start` to run (after build)
 - Or use `CR-bot.service` with systemd
+- Or build the container image: `docker build -t cr-bot .` (Stockfish 7, override with `--build-arg STOCKFISH_VERSION=sf_8`). It runs as UID 10001 and writes only to `/data` and `/tmp`.
+
+## Environment variables
+
+These override `config.json`; the container image is configured with them.
+
+| Variable | Overrides |
+| --- | --- |
+| `CR_ZULIP_EMAIL`, `CR_ZULIP_API_KEY`, `CR_ZULIP_SITE` | `zuliprc` (only overridden when all three are set) |
+| `CR_ZULIP_STREAM` | `zulip.stream` |
+| `CR_LICHESS_TOKEN` | `mod_token` |
+| `CR_PYTHON_BIN` | `python_bin` |
+| `CR_ENGINE_PATH` | `engine.path` |
+| `CR_ENGINE_NODES` | `engine.nodes` |
+| `CR_ENGINE_PARALLELISM` | `engine.parallelism` |
+| `CR_ENGINE_HASH` | `engine.options.Hash` |
+| `CR_ENGINE_THREADS` | `engine.options.Threads` |
+| `CR_DATA_DIR` | directory holding `db/`, `pgn/` and `reports/` (default: working directory) |

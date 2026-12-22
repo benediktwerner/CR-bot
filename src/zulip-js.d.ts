@@ -80,6 +80,7 @@ declare module 'zulip-js' {
     password: string;
     apiURL: string;
     apiToken: string;
+    apiKey: string;
   }
 
   export interface ZuliprcConfig {
@@ -143,7 +144,7 @@ declare module 'zulip-js' {
     // filters: FiltersClient;
   }
 
-  export type InitialConfig = ZuliprcConfig | Pick<Config, 'realm'>;
+  export type InitialConfig = ZuliprcConfig | Pick<Config, 'realm' | 'username' | 'apiKey'>;
 
   export function callEndpoint(
     endpoint: string,

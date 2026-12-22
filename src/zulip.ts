@@ -1,13 +1,13 @@
 /// <reference path="zulip-js.d.ts"/>
 
-import type { ApiResponse, Dest, Msg, Narrow, ZulipClient } from 'zulip-js';
+import type { ApiResponse, Dest, InitialConfig, Msg, Narrow, ZulipClient } from 'zulip-js';
 import zulip from 'zulip-js';
 import { MsgHandler } from './handler.js';
 import { sleep } from './utils.js';
 
 export class Zulip {
   private constructor(public client: ZulipClient) {}
-  static new = async (zuliprc: string) => new Zulip(await zulip({ zuliprc }));
+  static new = async (initialConfig: InitialConfig) => new Zulip(await zulip(initialConfig));
 
   send = async (dest: Dest, text: string) =>
     await this.client.messages.send({
