@@ -3,7 +3,7 @@ import * as path from 'path';
 import { readFile } from 'fs/promises';
 import fetch, { AbortError, RequestInit, Response } from 'node-fetch';
 import { Msg } from 'zulip-js';
-import { config } from './config.js';
+import { config, dataDir } from './config.js';
 import { formatCmd, IdsCommand, parseCmd, RecentCommand, TournamentCommand, ValidCommand } from './parser.js';
 import { exec, pipeNjdsonToFile, pipeToFile, sleep } from './utils.js';
 import { Zulip } from './zulip.js';
@@ -53,8 +53,8 @@ export class MsgHandler {
   private currentCr: null | RunningCR = null;
 
   constructor(private z: Zulip) {
-    fs.mkdirSync('pgn', { recursive: true });
-    fs.mkdirSync('reports', { recursive: true });
+    fs.mkdirSync(path.join(dataDir, 'pgn'), { recursive: true });
+    fs.mkdirSync(path.join(dataDir, 'reports'), { recursive: true });
   }
 
   handleInvalid = async (msg: Msg, reason: string): Promise<void> => {
@@ -225,8 +225,8 @@ export class MsgHandler {
 
     const date = new Date().toISOString().replace('T', '--').replace(/:|\./g, '-').replace('Z', '');
     const reportName = `${date}--${cmd.user.replace(/[^a-zA-Z0-9_-]/g, '')}`;
-    const pgnPath = `pgn/${reportName}.pgn`;
-    const reportPath = `reports/${reportName}.txt`;
+    const pgnPath = path.join(dataDir, 'pgn', `${reportName}.pgn`);
+    const reportPath = path.join(dataDir, 'reports', `${reportName}.txt`);
 
     try {
       await handleResponse(res, abortCtrl, pgnPath);

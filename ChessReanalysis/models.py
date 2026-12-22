@@ -2,8 +2,10 @@ import os
 
 from peewee import *
 
-os.makedirs("db", exist_ok=True)
-db = SqliteDatabase(os.path.join("db", "data.sqlite3"))
+from config import data_dir
+
+os.makedirs(os.path.join(data_dir, "db"), exist_ok=True)
+db = SqliteDatabase(os.path.join(data_dir, "db", "data.sqlite3"))
 
 
 class Player(Model):
