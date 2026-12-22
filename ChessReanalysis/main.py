@@ -7,7 +7,7 @@ import analyze
 import preprocess
 
 GAME_LINK_REGEX = re.compile(
-    r"^(https?://)?([a-z]+\.)?lichess\.org/([A-Za-z0-9]{8})([A-Za-z0-9]{4})?([/#\?].*)?$"
+    r"^(https?://)?([a-z]+\.)?lichess\.org/(?:game/)?([A-Za-z0-9]{8})([A-Za-z0-9]{4})?([/#\?].*)?$"
 )
 
 
